@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: afrotherapy-mysql
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: afrotherapy_root
+      MYSQL_DATABASE: afrotherapy
+      MYSQL_USER: afrotherapy
+      MYSQL_PASSWORD: afrotherapy_local
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - afrotherapy-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uafrotherapy", "-pafrotherapy_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  afrotherapy-mysql:
